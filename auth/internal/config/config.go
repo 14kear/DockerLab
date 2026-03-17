@@ -39,12 +39,8 @@ type SMTPConfig struct {
 	From     string `yaml:"from" env:"SMTP_FROM"`
 }
 
-func Load(path string) *Config {
+func Load() *Config {
 	var config Config
-	err := cleanenv.ReadConfig(path, &config)
-	if err != nil {
-		log.Fatalf("cannot read config: %s", err)
-	}
 	if err := cleanenv.ReadEnv(&config); err != nil {
 		log.Fatalf("cannot read env config: %s", err)
 	}

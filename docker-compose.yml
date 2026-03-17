@@ -11,10 +11,6 @@ services:
     depends_on:
       - db-auth
       - redis-auth
-    environment:
-      CONFIG_PATH: /app/auth/config/local.yaml
-    volumes:
-      - ./auth/config:/app/auth/config:ro
     networks:
       - backend-network
 

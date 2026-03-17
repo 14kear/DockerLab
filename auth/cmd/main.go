@@ -2,14 +2,13 @@ package main
 
 import (
 	"log"
-	"os"
 
 	app2 "github.com/Egor4iksls4/DiscordEquivalent/backend/auth/internal/app"
 	"github.com/Egor4iksls4/DiscordEquivalent/backend/auth/internal/config"
 )
 
 func main() {
-	cfg := config.Load(os.Getenv("CONFIG_PATH"))
+	cfg := config.Load()
 
 	app, err := app2.NewApp(cfg)
 	if err != nil {
